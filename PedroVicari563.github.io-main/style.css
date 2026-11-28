@@ -406,6 +406,7 @@ main.inicio {
     display: flex;
     flex-direction: column;
     padding-top: 25px;
+    padding-bottom: 25px;
 
 
     /* Sua imagem de fundo no lugar do branco */
@@ -530,4 +531,53 @@ main.inicio {
 
 .btn-pagamento:hover {
     opacity: 0.85;
+}
+
+@media (max-width: 768px) {
+   
+    .cabeçalho-A {
+        padding: 10px 15px;
+    }
+
+    .alinhamento-cabeçalho {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .logo-A img {
+        width: 70px;
+        height: 70px;
+    }
+
+
+    .nav-b ul {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px;
+    }
+
+    .nav-b a {
+        font-size: 14px;
+        padding: 8px 12px;
+    }
+
+    body {
+        padding-top: 155px;
+    }
+
+    .produtos-grid {
+        grid-template-columns: 1fr;
+    }
+
+    main,
+    .catalogo-container,
+    .rodape {
+        width: 92%;
+        padding: 20px 15px;
+    }
+
+    .conteudo h1 {
+        font-size: 1.6rem;
+        padding: 15px;
+    }
 }
