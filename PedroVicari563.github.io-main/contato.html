@@ -6,6 +6,7 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="style.css">
+    <script src="javascript.js" defer></script>
 </head>
 
 <body>
@@ -93,101 +94,6 @@
     </div>
     </div>
     </div>
-    <script>
-
-        function configurarModal(mensagem, modo) {
-            const modal = document.getElementById('Modal');
-            const texto = document.getElementById('modal-texto');
-            const divSimNao = document.getElementById('modal-botoes-sim-nao');
-            const divOk = document.getElementById('modal-botao-ok');
-
-            texto.textContent = mensagem;
-            divSimNao.style.display = (modo === 'confirmacao') ? 'flex' : 'none';
-            divOk.style.display = (modo === 'aviso') ? 'flex' : 'none';
-            modal.style.display = 'flex';
-        }
-
-        function mostrarModalAviso(mensagem) {
-            return new Promise((resolve) => {
-                configurarModal(mensagem, 'aviso');
-                const btnOk = document.getElementById('modal-btn-ok');
-
-                btnOk.onclick = () => {
-                    document.getElementById('Modal').style.display = 'none';
-                    btnOk.onclick = null;
-                    resolve();
-                };
-            });
-        }
-
-        function mostrarModalConfirmacao(mensagem) {
-            return new Promise((resolve) => {
-                configurarModal(mensagem, 'confirmacao');
-                const btnSim = document.getElementById('modal-btn-sim');
-                const btnNao = document.getElementById('modal-btn-nao');
-
-                const fechar = (resposta) => {
-                    document.getElementById('Modal').style.display = 'none';
-                    btnSim.onclick = null;
-                    btnNao.onclick = null;
-                    resolve(resposta);
-                };
-
-                btnSim.onclick = () => fechar(true);
-                btnNao.onclick = () => fechar(false);
-            });
-        }
-
-
-        const inputTelefone = document.getElementById('fnumber');
-        if (inputTelefone) {
-            inputTelefone.addEventListener('input', function (e) {
-                let valor = e.target.value.replace(/\D/g, '');
-                valor = valor.replace(/^(\d{2})(\d)/g, '($1) $2');
-                valor = valor.replace(/(\d)(\d{4})$/, '$1-$2');
-                e.target.value = valor;
-            });
-        }
-
-
-        const formularioContato = document.querySelector('.form-a');
-
-        if (formularioContato) {
-            formularioContato.addEventListener('submit', async function (event) {
-                event.preventDefault();
-
-                const nome = document.getElementById('fname').value.trim();
-                const email = document.getElementById('femail').value.trim();
-                const telefone = document.getElementById('fnumber').value.trim();
-                const assunto = document.getElementById('fassunto').value.trim();
-
-
-                if (nome === '' || email === '' || assunto === '') {
-                    await mostrarModalAviso('Por favor, preencha os campos de Nome, E-mail e Assunto.');
-                    return;
-                }
-
-
-                const confirmarEnvio = await mostrarModalConfirmacao(`Deseja enviar esta mensagem para o WhatsApp da Simple Life?`);
-
-                if (!confirmarEnvio) {
-                    await mostrarModalAviso('Envio cancelado.');
-                    return;
-                }
-                if (nome === '' || email === '' || assunto === '') {
-                    await mostrarModalAviso('Por favor, preencha os campos de Nome, E-mail e Assunto.');
-                    return;
-                }
-
-                await mostrarModalAviso('Mensagem enviada com sucesso! Obrigado pelo contato.');
-                formularioContato.reset();
-            });
-        }
-
-
-
-    </script>
-
 </body>
 
 </html>
