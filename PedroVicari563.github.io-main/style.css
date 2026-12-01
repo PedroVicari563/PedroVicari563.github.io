@@ -351,7 +351,6 @@ main.inicio {
     width: 100%;
     max-width: 100%;
     flex: 1;
-    /* Ocupa exatamente o espaço entre o cabeçalho e o rodapé */
     margin: 0;
     padding: 0;
     border-radius: 0;
@@ -375,12 +374,10 @@ main.inicio {
 .conteudo {
     position: relative;
     z-index: 2;
-    /* Coloca o texto obrigatoriamente na frente do vídeo fixo */
 }
 
 .conteudo h1 {
     color: #ffffff;
-    /* Garante que o título fique branco e não preto */
     font-size: clamp(1.8rem, 4vw, 3.2rem);
     text-align: center;
     padding: 20px;
@@ -391,7 +388,6 @@ main.inicio {
     position: relative;
     z-index: 1;
     background-color: rgba(191, 232, 190, 0.75);
-    /* Mesmo verde claro do seu tema, com transparência para o vídeo aparecer atrás */
     color: #1b1b1b;
 }
 
@@ -408,14 +404,14 @@ main.inicio {
     padding-top: 25px;
     padding-bottom: 25px;
 
-
-    /* Sua imagem de fundo no lugar do branco */
     background-image: url("imagens_do_projeto/imagemFundo.png");
+    background-color: #dcdcdc;
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
     background-attachment: fixed;
-    /* Deixa a imagem parada enquanto rola a página */
+    background-blend-mode: multiply;
+    background-color: #c8c8c8;
 }
 
 
@@ -451,7 +447,6 @@ main.inicio {
 
 .btn-social.instagram {
     background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
-    /* Degradê oficial do Instagram */
 }
 
 
